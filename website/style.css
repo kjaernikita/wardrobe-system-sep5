@@ -49,8 +49,9 @@ body {
 .navigation .active{
     background-color: #bfd5cb;
 }
-.nav-icon{
-    font-size: 35px;
+.navigation a img.nav-icon {
+    width: 30%;
+    height: auto;
 }
 
 .header{

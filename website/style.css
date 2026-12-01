@@ -2,7 +2,7 @@
   --primary-color: #317d6a;
   --secondary-color: #36594a;
   --hover-color: #26382e;
-  --light-green: #bfd5cb;
+  --user-message: #bfd5cb;
   --card-hover-color: #e4ede8;
   --background-color: #faf9f6;
   --text-color: #252525;
@@ -142,7 +142,7 @@ body {
 }
 .assistant-message {
   align-self: flex-start;
-  background-color: #eef0ed;
+  background-color: var(--assistant-background);
   padding: 15px;
   border-radius: 15px;
   max-width: 75%;
@@ -151,7 +151,7 @@ body {
 }
 .user-message {
   align-self: flex-end;
-  background-color: #bfd5cb;
+  background-color: var(--user-message);
   padding: 15px;
   border-radius: 15px;
   max-width: 75%;
@@ -162,22 +162,22 @@ body {
   display: flex;
   gap: 10px;
   padding: 15px;
-  border-top: 1px solid #dddddd;
+  border-top: 1px solid var(--border-color);
 }
 .chat-form input {
   flex: 1;
   min-width: 0;
   padding: 15px;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
   font-size: 16px;
 }
 .chat-form input:focus {
-  outline: 2px solid #bfd5cb;
+  outline: 2px solid var(--user-message);
 }
 .chat-form button {
-  background-color: #36594a;
-  color: white;
+  background-color: var(--secondary-color);
+  color: var(--white);
   border: none;
   border-radius: 10px;
   padding: 15px 25px;
@@ -185,7 +185,7 @@ body {
   font-size: 16px;
 }
 .chat-form button:hover {
-  background-color: #284438;
+  background-color: var(--user-message);
 }
 .favourite-clothing {
   max-width: 1000px;
@@ -208,10 +208,10 @@ body {
   min-height: 45px;
   padding: 12px 35px 12px 15px;
   font-size: 16px;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--border-color);
   border-radius: 12px;
-  background-color: white;
-  color: #252525;
+  background-color: var(--white);
+  color: var(--text-color);
   cursor: pointer;
 }
 
@@ -226,7 +226,7 @@ body {
 .clothing-filters input[type="checkbox"] {
   width: 20px;
   height: 20px;
-  accent-color: #36594a;
+  accent-color: var(--secondary-color);
   cursor: pointer;
 }
 .clothing-grid {
@@ -242,8 +242,8 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  background-color: white;
-  border: 1px solid #dddddd;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
   border-radius: 15px;
   aspect-ratio: 1/1;
   padding: 15px;
@@ -252,7 +252,7 @@ body {
   display: none;
 }
 .clothing-card:hover {
-  background-color: #e4ede8;
+  background-color: var(--card-hover-color);
 }
 .clothing-icon {
   font-size: 40px;
@@ -268,8 +268,8 @@ body {
   margin-bottom: 20px;
 }
 .add-clothing-button {
-  background-color: #317d6a;
-  color: white;
+  background-color: var(--primary-color);
+  color: var(--white);
   border: none;
   border-radius: 8px;
   padding: 12px 20px;
@@ -279,7 +279,7 @@ body {
   transition: background-color 0.2s;
 }
 .add-clothing-button:hover {
-  background-color: #26382e;
+  background-color: var(--hover-color);
 }
 .favourite-button {
   position: absolute;
@@ -288,7 +288,7 @@ body {
   background: none;
   border: none;
   font-size: 28px;
-  color: #36594a;
+  color: var(--text-color);
   cursor: pointer;
 }
 .favourite-button:hover {
@@ -337,10 +337,10 @@ body {
   min-height: 45px;
   padding: 12px 20px;
   font-size: 16px;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--border-color);
   border-radius: 12px;
-  background-color: white;
-  color: #252525;
+  background-color: var(--white);
+  color: var(--text-color);
   cursor: pointer;
 }
 .explore-clothing[hidden] {
@@ -350,8 +350,8 @@ body {
   align-self: flex-start;
   width: 250px;
   max-width: 100%;
-  background-color: #36594a;
-  color: white;
+  background-color: var(--secondary-color);
+  color: var(--white);
   border: none;
   border-radius: 12px;
   padding: 15px 30px;
@@ -360,19 +360,253 @@ body {
   margin-top: 20px;
 }
 .confirm-button:hover {
-  background-color: #284438;
+  background-color: var(--button-hover);
 }
 .back-button {
-  background-color: #317d6a;
-  border: 1px solid #dddddd;
+  background-color: var(--primary-color);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 12px 20px;
   font-size: 16px;
   cursor: pointer;
   margin-bottom: 25px;
-  color: white;
+  color: var(--white);
 }
 .back-button:hover {
-  background-color: #26382e;
-  color: white;
+  background-color: var(--hover-color);
+  color: var(--white);
+}
+@media (max-width: 1200px) {
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    border-right: none;
+    border-top: 1px solid var(--border-color);
+    z-index: 100;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 20px;
+    padding-bottom: 140px;
+  }
+  .navigation {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .navigation a {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 5px;
+    font-size: 13px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+  .navigation a img.nav-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+  .header {
+    min-height: 100px;
+    margin-bottom: 20px;
+  }
+  .header img {
+    max-width: 600px;
+  }
+  .outfit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .clothing-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .main-content:has(.style-assistant) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding-bottom: 130px;
+  }
+  .main-content:has(.style-assistant) .header {
+    flex-shrink: 0;
+  }
+  .style-assistant {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+  .chat-container {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .chat-form {
+    flex-shrink: 0;
+  }
+  body:has(.chat-form input:focus) .sidebar {
+    display: none;
+  }
+
+  .main-content:has(.chat-form input:focus) {
+    padding-bottom: 15px;
+  }
+}
+@media (max-width: 767px) {
+  .navigation {
+    gap: 5px;
+  }
+
+  .navigation a {
+    font-size: 11px;
+    padding: 10px 5px;
+  }
+
+  .navigation a img.nav-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .main-content {
+    padding: 15px;
+    padding-bottom: 140px;
+  }
+
+  .header {
+    min-height: 80px;
+    margin-bottom: 15px;
+  }
+
+  .header img {
+    max-width: 400px;
+  }
+
+  .outfit-grid,
+  .clothing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .clothing-filters {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .clothing-filters select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .clothing-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .clothing-card {
+    padding: 40px 10px 15px;
+  }
+
+  .favourite-button {
+    top: 5px;
+    right: 5px;
+    font-size: 20px;
+    padding: 5px;
+    line-height: 1;
+  }
+
+  .clothing-icon {
+    font-size: 30px;
+  }
+
+  .clothing-card p {
+    font-size: 12px;
+  }
+  .main-content:has(.style-assistant) {
+    padding-bottom: 140px;
+  }
+
+  .main-content:has(.style-assistant) .header {
+    flex-shrink: 0;
+  }
+
+  .style-assistant {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .chat-container {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  .chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .assistant-message,
+  .user-message {
+    max-width: 90%;
+  }
+
+  .chat-form {
+    padding: 10px;
+  }
+
+  .chat-form button {
+    padding: 10px 15px;
+  }
+  .explore-filter select {
+    max-width: 100%;
+  }
+
+  .confirm-button {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .nav-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .navigation a {
+    padding: 15px 5px;
+  }
+
+  .navigation a img.nav-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sidebar {
+    padding: 8px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .main-content {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+
+  .main-content:has(.style-assistant) {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
 }

@@ -248,6 +248,15 @@ body {
   font-size: 14px;
   margin: 10px 0 0;
 }
+.clothing-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.add-clothing-header{
+    
+}
 .favourite-button {
   position: absolute;
   top: 8px;
@@ -289,3 +298,12 @@ body {
   background-color: #e4ede8;
   cursor: pointer;
 }
+.explore-clothing {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.explore-clothing h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+

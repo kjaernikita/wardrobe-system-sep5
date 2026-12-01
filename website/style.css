@@ -254,8 +254,19 @@ body {
     align-items: center;
     margin-bottom: 20px;
 }
-.add-clothing-header{
-    
+.add-clothing-button{
+    background-color: #317d6a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.add-clothing-button:hover{
+    background-color: #26382e;
 }
 .favourite-button {
   position: absolute;

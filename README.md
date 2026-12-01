@@ -1,4 +1,4 @@
-# Unlock Your Wardrobe
+# README: Unlock Your Wardrobe
 
 Unlock Your Wardrobe lets users add clothing to a digital wardrobe and ask the
 Style Assistant for outfit suggestions. The Node.js backend stores clothing

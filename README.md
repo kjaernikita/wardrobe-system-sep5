@@ -22,7 +22,7 @@ You need Node.js with support for `--env-file`, npm, a Gemini API key, and Live 
 2. Create `API/.env` next to `server.cjs`:
 
    ```dotenv
-   GEMINI_API_KEY=your_gemini_api_key
+   GEMINI_API_KEY=insert_your_gemini_api_key
    ```
 
    Replace the placeholder with your own key. Keep `/API/.env` in the repository's `.gitignore` and keep the key out of frontend JavaScript.

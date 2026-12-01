@@ -21,6 +21,7 @@ You need Node.js with support for `--env-file`, npm, a Gemini API key, and Live 
 
 2. Create `API/.env` next to `server.cjs`:
 
+Insert the following code in the .env file
    ```dotenv
    GEMINI_API_KEY=insert_your_gemini_api_key
    ```

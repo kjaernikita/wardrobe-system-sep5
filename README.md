@@ -6,18 +6,24 @@ The Style Assistant uses the Wardrobe API to generate outfit suggestions with Go
 
 You need Node.js with support for `--env-file`, npm, a Gemini API key, and Live Server for VS Code.
 
-1. Open a terminal in the `API` folder and install the dependencies:
+1. Open the **integrated terminal** in VS Code and install the API dependencies.
 
-   ```powershell
-   npm.cmd install
-   ```
+   - Open the project folder in VS Code using **File → Open Folder…**.
+   - In the **Explorer** on the left, right-click the `API` folder and select **Open in Integrated Terminal**.
+   - On Windows, use **PowerShell**. If the terminal opens with a different shell, click the arrow next to **+** in the terminal panel and select **PowerShell**. Check that the prompt ends in `\API>`. If it opens in the project root, run `cd API` first.
+   - Run this command in the terminal and wait for it to finish:
 
-   On macOS or Linux, use `npm install`.
+     ```powershell
+     npm.cmd install
+     ```
+
+   On macOS or Linux, use the default integrated terminal and run `npm install` from the `API` folder.
 
 2. Create `API/.env` next to `server.cjs`:
 
+Insert the following code in the .env file
    ```dotenv
-   GEMINI_API_KEY=your_gemini_api_key
+   GEMINI_API_KEY=insert_your_gemini_api_key
    ```
 
    Replace the placeholder with your own key. Keep `/API/.env` in the repository's `.gitignore` and keep the key out of frontend JavaScript.

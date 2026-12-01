@@ -16,17 +16,20 @@ body {
 .main-content {
   flex: 1;
   min-width: 0;
+  margin-left: 180px;
+  padding: 30px;
 }
 
 .sidebar {
-  width: 180px;
+  position: fixed;
   top: 0;
-  bottom: 0;
-  flex-shrink: 0;
+  left: 0;
+  width: 180px;
+  height: 100vh;
   padding: 20px;
   border-right: 1px solid #dddddd;
   background-color: #ffffff;
-  position: fixed;
+  overflow-y: auto;
 }
 .navigation {
   display: flex;
@@ -251,25 +254,25 @@ body {
   font-size: 14px;
   margin: 10px 0 0;
 }
-.clothing-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+.clothing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
-.add-clothing-button{
-    background-color: #317d6a;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 20px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s;
+.add-clothing-button {
+  background-color: #317d6a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
-.add-clothing-button:hover{
-    background-color: #26382e;
+.add-clothing-button:hover {
+  background-color: #26382e;
 }
 .favourite-button {
   position: absolute;
@@ -320,4 +323,59 @@ body {
   font-size: 24px;
   margin-bottom: 20px;
 }
-
+.explore-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.explore-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.explore-filter label {
+  font-size: 18px;
+  font-weight: bold;
+}
+.explore-filter select {
+  width: 100%;
+  max-width: 350px;
+  min-height: 45px;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  background-color: white;
+  color: #252525;
+  cursor: pointer;
+}
+.confirm-button {
+  align-self: left;
+  width: 250px;
+  max-width: 100%;
+  background-color: #36594a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+.confirm-button:hover {
+  background-color: #284438;
+}
+.back-button {
+  background-color: #317d6a;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  color: white;
+}
+.back-button:hover {
+  background-color: #26382e;
+  color: white;
+}

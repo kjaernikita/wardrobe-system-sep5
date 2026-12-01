@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add to Wardrobe</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <main class="main-content">
+        <header class="header">
+          <img src="images/logo.png" alt="Unlock Your Wardrobe" />
+        </header>
+
+        <section class="add-to-wardrobe" id="add-clothing">
+          <h1>Add to Wardrobe</h1>
+
+          <form class="addwardrobe-form" id="addwardrobe-form" method="post">
+            <div class="explore-filter">
+              <label for="item-name">Item name</label>
+              <input
+                type="text"
+                id="item-name"
+                name="name"
+                placeholder="e.g. White linen shirt"
+                required
+              />
+            </div>
+
+            <div class="explore-filter">
+              <label for="item-category">Category</label>
+              <select id="item-category" name="category" required>
+                <option value="" selected disabled>Select a category</option>
+                <option value="top">Top</option>
+                <option value="bottom">Bottom</option>
+                <option value="dress">Dress</option>
+                <option value="outerwear">Outerwear</option>
+                <option value="shoes">Shoes</option>
+                <option value="accessory">Accessory</option>
+              </select>
+            </div>
+
+            <div class="explore-filter">
+              <label for="item-colour">Colour</label>
+              <input
+                type="text"
+                id="item-colour"
+                name="colour"
+                placeholder="e.g. White"
+                required
+              />
+            </div>
+
+            <button class="confirm-button" type="submit">Add item</button>
+            <a href="wardrobe.html">Cancel</a>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="./navigation.js"></script>
+  </body>
+</html>

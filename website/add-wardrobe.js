@@ -1,6 +1,10 @@
 const form = document.querySelector("#addwardrobe-form");
 const submitButton = form.querySelector('button[type="submit"]');
 
+// Colour test under dropdown
+const colourSelect = document.querySelector("#item-colour");
+const colourPreview = document.querySelector("#colour-preview");
+
 const statusMessage = document.createElement("p");
 statusMessage.setAttribute("role", "status");
 form.append(statusMessage);
@@ -41,4 +45,12 @@ form.addEventListener("submit", async (event) => {
   } finally {
     submitButton.disabled = false;
   }
+});
+
+// To make the colour apear
+colourSelect.addEventListener("change", function () {
+  const selectedColour = colourSelect.value;
+
+  colourPreview.style.backgroundColor = colours[selectedColour];
+  colourPreview.hidden = false;
 });

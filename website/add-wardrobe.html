@@ -42,18 +42,37 @@
                 <option value="outerwear">Outerwear</option>
                 <option value="shoes">Shoes</option>
                 <option value="accessory">Accessory</option>
+                <option value="trousers">Trousers</option>
               </select>
             </div>
 
             <div class="explore-filter">
               <label for="item-colour">Colour</label>
-              <input
-                type="text"
-                id="item-colour"
-                name="colour"
-                placeholder="e.g. White"
-                required
-              />
+              <select id="item-colour" name="colour" required>
+                <option value="" selected disabled>Select a colour</option>
+                <option value="white">White</option>
+                <option value="black">Black</option>
+                <option value="lightgrey">Light grey</option>
+                <option value="grey">Grey</option>
+                <option value="darkgrey">Dark grey</option>
+                <option value="charcoal">Charcoal</option>
+                <option value="cream">Cream</option>
+                <option value="beige">Beige</option>
+                <option value="olive">Olive</option>
+                <option value="brown">Brown</option>
+                <option value="green">Green</option>
+                <option value="blue">Blue</option>
+                <option value="navy">Navy</option>
+                <option value="darkblue">Dark blue</option>
+                <option value="teal">Teal</option>
+                <option value="red">Red</option>
+                <option value="orange">Orange</option>
+                <option value="yellow">Yellow</option>
+                <option value="pink">Pink</option>
+                <option value="purple">Purple</option>
+                <option value="burgundy">Burgundy</option>
+              </select>
+              <div class="colour-preview" id="colour-preview" hidden></div>
             </div>
 
             <div class="addwardrobe-actions">
@@ -66,7 +85,19 @@
         </section>
       </main>
     </div>
+    <script src="colours.js"></script>
     <script src="add-wardrobe.js"></script>
     <script src="./navigation.js"></script>
   </body>
 </html>
+
+<div class="explore-filter">
+  <label for="item-colour">Colour</label>
+  <input
+    type="text"
+    id="item-colour"
+    name="colour"
+    placeholder="e.g. White"
+    required
+  />
+</div>

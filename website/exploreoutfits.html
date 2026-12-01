@@ -1,4 +1,4 @@
-<!doctype >
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -21,10 +21,18 @@
               <label for="colour-filter">Colour palettes</label>
               <select id="colour-filter">
                 <option value="all">All colours</option>
+                <option value="blackwhite">Black and white</option>
                 <option value="neutral">Neutral colours</option>
                 <option value="earth">Earth tones</option>
                 <option value="vintage">Vintage vibes</option>
+                <option value="blues">Blue tones</option>
               </select>
+              <img
+                id="palette-preview"
+                class="palette-preview"
+                alt="Selected colour palette"
+                hidden
+              />
             </div>
             <div class="explore-filter">
               <label for="style-filter">Style Preference</label>

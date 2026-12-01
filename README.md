@@ -1,76 +1,73 @@
 # Unlock Your Wardrobe
 
-The Style Assistant uses the Wardrobe API to generate outfit suggestions with Google Gemini. The browser sends the user's question to the Node.js backend, and the backend calls Gemini using a server-side API key.
+Unlock Your Wardrobe lets users add clothing to a digital wardrobe and ask the
+Style Assistant for outfit suggestions. The Node.js backend stores clothing
+items in PostgreSQL and calls Google Gemini using a server-side API key.
 
 ## Run locally
 
-You need Node.js with support for `--env-file`, npm, a Gemini API key, and Live Server for VS Code.
+You need Node.js with support for `--env-file`, npm, PostgreSQL, a Gemini API
+key for the Style Assistant, and the Live Server extension for VS Code.
 
-1. Open the **integrated terminal** in VS Code and install the API dependencies.
+### 1. Set up PostgreSQL
 
-   - Open the project folder in VS Code using **File → Open Folder…**.
-   - In the **Explorer** on the left, right-click the `API` folder and select **Open in Integrated Terminal**.
-   - On Windows, use **PowerShell**. If the terminal opens with a different shell, click the arrow next to **+** in the terminal panel and select **PowerShell**. Check that the prompt ends in `\API>`. If it opens in the project root, run `cd API` first.
-   - Run this command in the terminal and wait for it to finish:
+Open DataGrip and connect to your local PostgreSQL server.
 
-     ```powershell
-     npm.cmd install
-     ```
+- **New setup:** Create a database named `wardrobe`. Connect to it and run
+  `database/create_tables.sql`, then `database/add-wardrobe-item.sql`.
+- **Existing setup:** If you already have the project tables in the `wardrobe`
+  database, run `database/add-wardrobe-item.sql`. It adds the `colour` column
+  to `wardrobe.clothing_item` if the column is missing.
 
-   On macOS or Linux, use the default integrated terminal and run `npm install` from the `API` folder.
+To test Add to Wardrobe, the database must already contain a wardrobe record
+for the app to add the clothing item to.
 
-2. Create `API/.env` next to `server.cjs`:
+### 2. Install the API dependencies
 
-Insert the following code in the .env file
-   ```dotenv
-   GEMINI_API_KEY=insert_your_gemini_api_key
-   ```
-
-   Replace the placeholder with your own key. Keep `/API/.env` in the repository's `.gitignore` and keep the key out of frontend JavaScript.
-
-3. Start the API from the same terminal:
+1. Open the repository root in VS Code using **File → Open Folder…**.
+2. In the **Explorer**, right-click the `API` folder and choose
+   **Open in Integrated Terminal**.
+3. On Windows, select **PowerShell** if needed and check that the prompt ends
+   in `\API>`. Run:
 
    ```powershell
-   node --env-file=.env server.cjs
+   npm.cmd install
    ```
 
-   Keep this terminal open while using the chatbot. The API listens on `http://127.0.0.1:3000`.
+   On macOS or Linux, run `npm install` from the `API` folder.
 
-4. Open the repository root in VS Code and start Live Server. Open [Style Assistant](http://127.0.0.1:5500/website/styleassistant.html) and send a message such as “What can I wear to a job interview?”
+### 3. Configure and start the API
 
-## How the API works
+Create a file named `.env` inside `API`, next to `server.cjs`:
 
-1. `website/styleassistant.js` sends the question as JSON to `POST http://127.0.0.1:3000/api/outfit`.
-2. `API/server.cjs` handles the request and calls Gemini.
-3. The frontend reads the `answer` field from the JSON response and displays it in the chat.
-
-### Example request and response
-
-Request body with `Content-Type: application/json`:
-
-```json
-{
-  "question": "What can I wear to a job interview?"
-}
+```dotenv
+GEMINI_API_KEY=your_gemini_api_key
+PGHOST=127.0.0.1
+PGPORT=5432
+PGDATABASE=wardrobe
+PGUSER=postgres
+PGPASSWORD=your_postgresql_password
 ```
 
-Example response body:
+Replace the placeholders with your own values. Adjust the PostgreSQL settings
+if your DataGrip connection uses a different host, port, or username. Keep
+`/API/.env` in `.gitignore` and store the Gemini API key on the server side.
 
-```json
-{
-  "answer": "Pair a white shirt with black tailored trousers for a simple interview outfit."
-}
+From the same terminal in the `API` folder, run:
+
+```sh
+node --env-file=.env server.cjs
 ```
 
-## Troubleshooting
+Keep the terminal open while using the app. The API listens on
+`http://127.0.0.1:3000`.
 
-| Error | What to check |
-| --- | --- |
-| `GEMINI_API_KEY mangler i terminalen` | Check that `API/.env` contains a value for `GEMINI_API_KEY` and start the API with `--env-file=.env` from the `API` folder. |
-| `ERR_CONNECTION_REFUSED` | Check that the Node.js server is still running on port `3000`. |
-| `405 Method Not Allowed` on port `5500` | Check that the chat sends its request to the API on port `3000`. Port `5500` serves the website. |
-| CORS error | Open the site using `http://127.0.0.1:5500`, the origin used by the local CORS setup. `localhost:5500` is a different origin. |
+### 4. Open and test the website
 
-## Using the API online
+Start Live Server from the repository root.
 
-The local API address points to the computer running the browser. A shared online version needs a hosted Node.js backend, a frontend configured to call it, and `GEMINI_API_KEY` set on the host.
+- **Add to Wardrobe:** Open [Add to Wardrobe](http://127.0.0.1:5500/website/add-wardrobe.html),
+  submit a clothing item, and check that it appears in `wardrobe.clothing_item`
+  in DataGrip.
+- **Style Assistant:** Open [Style Assistant](http://127.0.0.1:5500/website/styleassistant.html)
+  and ask a question such as “What can I wear to a job interview?”

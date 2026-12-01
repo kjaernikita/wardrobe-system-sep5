@@ -15,8 +15,10 @@
           <img src="images/logo.png" alt="Unlock Your Wardrobe" />
         </header>
 
-        <section class="add-to-wardrobe" id="add-clothing">
-          <h1>Add to Wardrobe</h1>
+        <section class="favourite-clothing add-to-wardrobe" id="add-clothing">
+          <div class="clothing-header">
+            <h1>Add to Wardrobe</h1>
+          </div>
 
           <form class="addwardrobe-form" id="addwardrobe-form" method="post">
             <div class="explore-filter">
@@ -54,13 +56,17 @@
               />
             </div>
 
-            <button class="confirm-button" type="submit">Add item</button>
-            <a href="wardrobe.html">Cancel</a>
+            <div class="addwardrobe-actions">
+              <button class="add-clothing-button" type="submit">
+                Add item
+              </button>
+              <a href="wardrobe.html">Cancel</a>
+            </div>
           </form>
         </section>
       </main>
     </div>
-
+    <script src="add-wardrobe.js"></script>
     <script src="./navigation.js"></script>
   </body>
 </html>

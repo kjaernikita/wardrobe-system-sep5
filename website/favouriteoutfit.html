@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Favourite Outfit</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="main-content">
+        <header class="header">
+          <img src="images/logo.png" alt="Unlock your wardrobe" />
+        </header>
+        <section class="favourite-clothing">
+          <h2>Favourite clothing</h2>
+          <div class="clothing-filters">
+            <select id="category-filter">
+              <option value="all">All categories</option>
+              <option value="tops">Tops</option>
+              <option value="trousers">Trousers</option>
+              <option value="jackets">Jackets</option>
+              <option value="shoes">Shoes</option>
+            </select>
+            <label>
+              <input type="checkbox" id="favourite-filter" />
+              Only favourites
+            </label>
+          </div>
+          <div class="clothing-grid" id="clothing-grid">
+            <article class="clothing-card" data-category="tops">
+              <button
+                class="favourite-button"
+                type="button"
+                aria-label="Toggel favourite"
+                aria-pressed="false"
+              >
+                ♡
+              </button>
+              <span class="clothing-icon">👕</span>
+              <p>White T-shirt</p>
+            </article>
+            <article class="clothing-card" data-category="trousers">
+              <button
+                class="favourite-button"
+                type="button"
+                aria-label="Toggle favourite"
+                aria-pressed="false"
+              >
+                ♡
+              </button>
+              <span class="clothing-icon">👖</span>
+              <p>Blue Jeans</p>
+            </article>
+            <article class="clothing-card" data-category="jackets">
+              <button
+                class="favourite-button"
+                type="button"
+                aria-label="Toggle favourite"
+                aria-pressed="false"
+              >
+                ♡
+              </button>
+              <span class="clothing-icon">🧥</span>
+              <p>Black Jacket</p>
+            </article>
+            <article class="clothing-card" data-category="shoes">
+              <button
+                class="favourite-button"
+                type="button"
+                aria-label="Toggle favourite"
+                aria-pressed="false"
+              >
+                ♡
+              </button>
+              <span class="clothing-icon">👟</span>
+              <p>White Sneakers</p>
+            </article>
+            <article class="clothing-card" data-category="tops">
+              <button
+                class="favourite-button"
+                type="button"
+                aria-label="Toggle favourite"
+                aria-pressed="false"
+              >
+                ♡
+              </button>
+              <span class="clothing-icon">👔</span>
+              <p>White Shirt</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="favouriteoutfit.js"></script>
+    <script src="./navigation.js"></script>
+  </body>
+</html>

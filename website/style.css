@@ -137,9 +137,16 @@ body {
     align-self: flex-end;
     background-color: #bfd5cb;
     padding: 15px;
+    border-radius: 15px;
     max-width: 75%;
     line-height: 1.5;
-    overflow-y: anywhere;
+    overflow-wrap: anywhere;
+}
+.chat-form {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #dddddd;
 }
 .chat-form input{
     flex: 1;
@@ -163,4 +170,94 @@ body {
 }
 .chat-form button:hover {
     background-color: #284438;
+}
+.favourite-clothing {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.favourite-clothing h2{
+    font-size: 24px;
+    margin-button: 20px;
+}
+.clothing-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.clothing-filters select {
+    appearance: none;
+    min-width: 220px;
+    min-height: 45px;
+    padding: 12px 35px 12px 15px;
+    font-size: 16px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    background-color: white;
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: #252525;
+    cursor: pointer;
+}
+
+.clothing-filters label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.clothing-filters input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #36594a;
+    cursor: pointer;
+}
+.clothing-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.clothing-card{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 15px;
+    aspect-ratio: 1/1;
+    padding: 15px;
+}
+.clothing-card[hidden] {
+    display: none;
+}
+.clothing-card:hover{
+    background-color: #e4ede8;
+}
+.clothing-icon{
+    font-size: 40px;
+}
+.clothing-card p {
+    font-size: 14px;
+    margin: 10px 0 0;
+}
+.favourite-button{
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #36594a;
+    cursor: pointer;
+}
+.favourite-button:hover {
+    transform: scale(1.15);
 }

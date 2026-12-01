@@ -1,6 +1,7 @@
 const express = require("express");
 
 const app = express();
+app.use(require("cors")({ origin: "http://127.0.0.1:5500" }));
 const apiKey = process.env.GEMINI_API_KEY;
 
 if (!apiKey) {

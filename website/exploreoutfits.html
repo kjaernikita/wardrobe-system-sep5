@@ -14,9 +14,48 @@
           <img src="images/logo.png" alt="Unlock your wardobe logo" />
         </header>
         <section class="explore-clothing" id="explore-preference">
+          <h2>Explore Clothing Combinations</h2>
 
+          <form class="explore-form" id="explore-form">
+            <div class="explore-filter">
+              <label for="colour-filter">Colour palettes</label>
+              <select id="colour-filter">
+                <option value="all">All colours</option>
+                <option value="neutral">Neutral colours</option>
+                <option value="earth">Earth tones</option>
+                <option value="vintage">Vintage vibes</option>
+              </select>
+            </div>
+            <div class="explore-filter">
+              <label for="style-filter">Style Preference</label>
+              <select id="style-filter">
+                <option value="all">All styles</option>
+                <option value="casual">Casual</option>
+                <option value="formal">Formal</option>
+                <option value="business">Business</option>
+              </select>
+            </div>
+            <button class="confirm-button" type="submut">Find outfits</button>
+          </form>
+        </section>
+        <section class="explore-clothing" id="explore-results">
+          <h2>Explore Outfits</h2>
+          <button class="back-button" id="back-button">Change filters</button>
+          <div class="outfit-grid" id="explore-grid">
+            <article class="outfit-card">Outfit 1</article>
+            <article class="outfit-card">Outfit 2</article>
+            <article class="outfit-card">Outfit 3</article>
+            <article class="outfit-card">Outfit 4</article>
+            <article class="outfit-card">Outfit 5</article>
+            <article class="outfit-card">Outfit 6</article>
+            <article class="outfit-card">Outfit 7</article>
+            <article class="outfit-card">Outfit 8</article>
+            <article class="outfit-card">Outfit 9</article>
+          </div>
         </section>
       </main>
     </div>
+    <script src="./navigation.js"></script>
+    <script src="exploreoutfits.js"></script>
   </body>
 </html>

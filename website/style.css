@@ -10,20 +10,23 @@ body {
 }
 .app-layout {
   display: flex;
+  align-items: flex-start;
   min-height: 100vh;
 }
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 30px;
 }
 
 .sidebar {
   width: 180px;
+  top: 0;
+  bottom: 0;
   flex-shrink: 0;
   padding: 20px;
   border-right: 1px solid #dddddd;
   background-color: #ffffff;
+  position: fixed;
 }
 .navigation {
   display: flex;

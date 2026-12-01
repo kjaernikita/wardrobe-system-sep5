@@ -1,0 +1,31 @@
+const colours = {
+  white: "#FFFFFF",
+  black: "#202427",
+  grey: "#A3A3A3",
+  cream: "#FCF9E1",
+  beige: "#D5C2A5",
+  brown: "#916538",
+  olive: "#606B39",
+  green: "#25351A",
+  navy: "#000080",
+  blue: "#41658C",
+  red: "#B22222",
+  orange: "#B86C24",
+  yellow: "#DFA35E",
+  pink: "#FFC0CB",
+  purple: "#800080",
+  burgundy: "#800020",
+  darkgrey: "#363636",
+  teal: "#3C6E72",
+  lightgrey: "#D9D9D9",
+  darkblue: "#284B64",
+  charcoal: "#343a40",
+};
+
+const colourPalettes = {
+  neutral: ["white", "cream", "beige", "grey", "brown", "black"],
+  earth: ["brown", "beige", "cream", "olive", "green"],
+  vintage: ["olive", "green", "cream", "yellow", "orange", "brown"],
+  blackwhite: ["white", "grey", "charcoal", "black"],
+  blues: ["darkgrey", "teal", "white", "lightgrey", "darkblue"],
+};

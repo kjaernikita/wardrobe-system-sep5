@@ -131,7 +131,74 @@ Brugerens spørgsmål: ${question}`;
     res.status(502).json({ error: "Kunne ikke kontakte Gemini." });
   }
 });
+app.post("/api/clothing-items", async (req, res) => {
+  const name = req.body?.name;
+  const category = req.body?.category;
+  const colour = req.body?.colour;
 
+  if (
+    typeof name !== "string" ||
+    !name.trim() ||
+    typeof category !== "string" ||
+    !category.trim() ||
+    typeof colour !== "string" ||
+    !colour.trim()
+  ) {
+    return res.status(400).json({ error: "Please fill in all fields." });
+  }
+
+  const userId = process.env.WARDROBE_USER_ID;
+
+  if (!userId) {
+    return res.status(500).json({ error: "WARDROBE_USER_ID is missing." });
+  }
+
+  try {
+    const { rows: wardrobes } = await pool.query(
+      `SELECT wardrobe_id
+       FROM wardrobe.wardrobe
+       WHERE user_id = $1
+       LIMIT 2`,
+      [userId],
+    );
+
+    if (wardrobes.length !== 1) {
+      return res.status(409).json({
+        error: "The configured user must have exactly one wardrobe.",
+      });
+    }
+
+    const { rows: categories } = await pool.query(
+      `SELECT clothing_category_id
+       FROM wardrobe.clothing_category
+       WHERE lower(category_name) = lower($1)
+       LIMIT 2`,
+      [category.trim()],
+    );
+
+    if (categories.length !== 1) {
+      return res.status(400).json({ error: "Please select a valid category." });
+    }
+
+    const { rows } = await pool.query(
+      `INSERT INTO wardrobe.clothing_item
+         (clothing_item_name, wardrobe_id, clothing_category_id, colour)
+       VALUES ($1, $2, $3, $4)
+       RETURNING clothing_item_id`,
+      [
+        name.trim(),
+        wardrobes[0].wardrobe_id,
+        categories[0].clothing_category_id,
+        colour.trim(),
+      ],
+    );
+
+    return res.status(201).json(rows[0]);
+  } catch (error) {
+    console.error("Could not save clothing item:", error.message);
+    return res.status(500).json({ error: "The item could not be saved." });
+  }
+});
 app.listen(3000, "127.0.0.1", () => {
   console.log("Wardrobe API kører på http://127.0.0.1:3000");
 });

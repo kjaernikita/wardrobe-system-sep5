@@ -1,6 +1,7 @@
 // Dette er kun til at teste at det virker, når databasen
 // er oppe at køre sletter vi dette og elementerne kommer ind
 // gennem databasen.
+console.log("Wardrobe.js is running");
 const clothingItems = [
   {
     id: 1,
@@ -41,10 +42,9 @@ const clothingItems = [
 
 const clothingGrid = document.querySelector("#clothing-grid");
 const categoryFilter = document.querySelector("#category-filter");
+const favouriteFilter = document.querySelector("#favourite-filter");
 
-const favourites = JSON.parse(
-  localStorage.getItem("favouriteClothing") || "[]",
-);
+let favourites = JSON.parse(localStorage.getItem("favouriteClothing") || "[]");
 
 function toggleFavourite(item) {
   const isFavourite = favourites.some((favourite) => favourite.id == item.id);
@@ -55,7 +55,7 @@ function toggleFavourite(item) {
     favourites.push(item);
   }
 
-  localStorage.setItem("favouriteClothing", JSON.stringify(favourties));
+  localStorage.setItem("favouriteClothing", JSON.stringify(favourites));
 
   displayClothing();
 }
@@ -64,15 +64,17 @@ function displayClothing() {
   clothingGrid.innerHTML = "";
 
   const selectedCategory = categoryFilter.value;
-  const onlyFavourtite = favouritesFilter.checked;
+ const onlyFavourites = favouriteFilter.checked;
 
   clothingItems.forEach((item) => {
-    const isFavourite = favourite.some((favourite) => favourite.id === item.id);
+    const isFavourite = favourites.some(
+      (favourite) => favourite.id === item.id,
+    );
 
     if (selectedCategory != "all" && item.category !== selectedCategory) {
       return;
     }
-    if (onlyFavourtite && !isFavourite) {
+    if (onlyFavourites && !isFavourite) {
       return;
     }
     const card = document.createElement("article");
@@ -100,7 +102,7 @@ function displayClothing() {
     card.append(button, icon, name);
     clothingGrid.append(card);
   });
-  categoryFilter.addEventListener("change", displayClothing);
-  favouriteFilter.addEventListener("change", displayClothing);
-  displayClothing();
 }
+categoryFilter.addEventListener("change", displayClothing);
+favouriteFilter.addEventListener("change", displayClothing);
+displayClothing();

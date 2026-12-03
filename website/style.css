@@ -430,6 +430,9 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 12px;
 }
+.favourite-button[aria-pressed="true"] {
+  color: #ba181b;
+}
 @media (max-width: 1200px) {
   .sidebar {
     top: auto;

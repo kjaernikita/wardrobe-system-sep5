@@ -1,7 +1,3 @@
-// Dette er kun til at teste at det virker, når databasen
-// er oppe at køre sletter vi dette og elementerne kommer ind
-// gennem databasen.
-console.log("Wardrobe.js is running");
 let clothingItems = [];
 
 const clothingGrid = document.querySelector("#clothing-grid");

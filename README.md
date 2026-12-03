@@ -1,4 +1,4 @@
-# Unlock Your Wardrobe
+# README: Unlock Your Wardrobe
 
 Unlock Your Wardrobe is a digital wardrobe. You can save clothing items and ask
 the Style Assistant for outfit suggestions based on the clothes you own.

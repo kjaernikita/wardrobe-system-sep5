@@ -433,6 +433,12 @@ body {
 .favourite-button[aria-pressed="true"] {
   color: #ba181b;
 }
+.matching-items {
+  font-size: 14px;
+  color: var(--text-color);
+  font-weight: 500;
+  margin: 0;
+}
 @media (max-width: 1200px) {
   .sidebar {
     top: auto;

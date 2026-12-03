@@ -2,49 +2,13 @@
 // er oppe at køre sletter vi dette og elementerne kommer ind
 // gennem databasen.
 console.log("Wardrobe.js is running");
-const clothingItems = [
-  {
-    id: 1,
-    name: "White T-shirt",
-    category: "top",
-    colour: "white",
-    icon: "👕",
-  },
-  {
-    id: 2,
-    name: "Blue Jeans",
-    category: "trousers",
-    colour: "blue",
-    icon: "👖",
-  },
-  {
-    id: 3,
-    name: "Black Jacket",
-    category: "outerwear",
-    colour: "black",
-    icon: "🧥",
-  },
-  {
-    id: 4,
-    name: "White Sneakers",
-    category: "shoes",
-    colour: "white",
-    icon: "👟",
-  },
-  {
-    id: 5,
-    name: "White Shirt",
-    category: "top",
-    colour: "white",
-    icon: "👔",
-  },
-];
+let clothingItems = [];
 
 const clothingGrid = document.querySelector("#clothing-grid");
 const categoryFilter = document.querySelector("#category-filter");
 const favouriteFilter = document.querySelector("#favourite-filter");
 
-let favourites = JSON.parse(localStorage.getItem("favouriteClothing") || "[]");
+let favourites = JSON.parse(localStorage.getItem("wardrobeDatabaseFavourites") || "[]");
 
 function toggleFavourite(item) {
   const isFavourite = favourites.some((favourite) => favourite.id == item.id);
@@ -55,7 +19,7 @@ function toggleFavourite(item) {
     favourites.push(item);
   }
 
-  localStorage.setItem("favouriteClothing", JSON.stringify(favourites));
+  localStorage.setItem("wardrobeDatabaseFavourites", JSON.stringify(favourites));
 
   displayClothing();
 }
@@ -94,7 +58,7 @@ function displayClothing() {
 
     const icon = document.createElement("span");
     icon.classList.add("clothing-icon");
-    icon.textContent = item.icon;
+    icon.textContent = "-";
 
     const name = document.createElement("p");
     name.textContent = item.name;
@@ -105,4 +69,19 @@ function displayClothing() {
 }
 categoryFilter.addEventListener("change", displayClothing);
 favouriteFilter.addEventListener("change", displayClothing);
-displayClothing();
+async function loadClothing() {
+  try {
+    const response = await fetch("http://127.0.0.1:3000/api/clothing-items");
+
+    if (!response.ok) {
+      throw new Error("Could not load wardrobe items.");
+    }
+
+    clothingItems = await response.json();
+    displayClothing();
+  } catch (error) {
+    clothingGrid.textContent = error.message;
+  }
+}
+
+loadClothing();

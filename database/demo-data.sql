@@ -1,0 +1,31 @@
+WITH new_style AS (
+    INSERT INTO wardrobe.style (style_name)
+    VALUES ('Casual')
+    RETURNING style_id
+),
+new_user AS (
+    INSERT INTO wardrobe."User" (first_name, last_name, style_id)
+    SELECT 'Test', 'User', style_id
+    FROM new_style
+    RETURNING user_id
+),
+new_wardrobe AS (
+    INSERT INTO wardrobe.wardrobe (wardrobe_name, user_id)
+    SELECT 'My Wardrobe', user_id
+    FROM new_user
+    RETURNING wardrobe_id, user_id
+),
+new_items AS (
+    INSERT INTO wardrobe.clothing_item (clothing_item_name, wardrobe_id)
+    SELECT item.name, w.wardrobe_id
+    FROM new_wardrobe AS w
+    CROSS JOIN (VALUES
+        ('Black Jacket'),
+        ('Blue Jeans'),
+        ('White Sneakers')
+    ) AS item(name)
+    RETURNING clothing_item_name, wardrobe_id
+)
+SELECT w.user_id, w.wardrobe_id, i.clothing_item_name
+FROM new_wardrobe AS w
+JOIN new_items AS i USING (wardrobe_id);

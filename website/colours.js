@@ -11,7 +11,7 @@ const colours = {
   blue: "#41658C",
   red: "#B22222",
   orange: "#B86C24",
-  yellow: "#DFA35E",
+  yellow: "#ffee00",
   pink: "#FFC0CB",
   purple: "#800080",
   burgundy: "#800020",

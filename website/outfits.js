@@ -1,7 +1,6 @@
 // This file convers the outfits from Postgres 
 // and forms them into outfits card that is used both on the index page
 // aswell as the favourite page. 
-
 async function loadOutfits() {
     const response = await fetch("http://127.0.0.1:3000/api/outfits");
 

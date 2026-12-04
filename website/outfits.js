@@ -33,6 +33,7 @@ function createOutfitCard(outfit, onFavouriteChange = () => {}) {
     name.textContent = outfit.name;
 
 const favouriteButton = document.createElement("button");
+favouriteButton.classList.add("favourite-button");
 favouriteButton.type = "button";
 favouriteButton.setAttribute("aria-label", `Favourite ${outfit.name}`);
 

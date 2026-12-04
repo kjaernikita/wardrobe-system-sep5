@@ -48,7 +48,7 @@ function updateMatchingItems() {
   } else if (count === 1) {
     matchingItemsText.textContent = "1 matching clothing item.";
   } else {
-    matchingItemsText.textContent = `$(count) matching clothing items.`;
+    matchingItemsText.textContent = `${count} matching clothing items.`;
   }
 }
 

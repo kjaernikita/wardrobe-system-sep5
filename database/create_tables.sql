@@ -29,6 +29,7 @@ CREATE TABLE wardrobe.outfit (
     outfit_id SERIAL PRIMARY KEY,
     outfit_name VARCHAR(200) NOT NULL,
     user_id INTEGER NOT NULL,
+    is_favourite BOOLEAN NOT NULL DEFAULT FALSE,
     FOREIGN KEY (user_id) REFERENCES wardrobe."User"(user_id)
 );
 

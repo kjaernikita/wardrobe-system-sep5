@@ -225,6 +225,71 @@ app.post("/api/clothing-items", async (req, res) => {
     return res.status(500).json({ error: "The item could not be saved." });
   }
 });
+
+app.get("/api/outfits", async (req, res) => {
+    const userId = 1;
+
+    try {
+        const { rows } = await pool.query(
+            `
+            SELECT
+                o.outfit_id AS id,
+                o.outfit_name AS name,
+                o.is_favourite AS "isFavourite",
+                COALESCE(
+                    json_agg(
+                        json_build_object('name', ci.clothing_item_name)
+                        ORDER BY ci.clothing_item_id
+                    ) FILTER (WHERE ci.clothing_item_id IS NOT NULL),
+                    '[]'::json
+                ) AS "clothingItems"
+            FROM wardrobe.outfit AS o
+            LEFT JOIN wardrobe.outfit_clothing_item AS link
+                ON link.outfit_id = o.outfit_id
+            LEFT JOIN wardrobe.clothing_item AS ci
+                ON ci.clothing_item_id = link.clothing_item_id
+            WHERE o.user_id = $1
+            GROUP BY o.outfit_id, o.outfit_name, o.is_favourite
+            ORDER BY o.outfit_id DESC
+            `,
+            [userId]
+        );
+
+        res.json(rows);
+    } catch (error) {
+        console.error("Could not load outfits:", error);
+        res.status(500).json({ error: "Could not load outfits." });
+    }
+});
+app.post("/api/outfits/:id/favourite", async (req, res) => {
+    const outfitId = Number(req.params.id);
+    const userId = 1;
+
+    if (!Number.isInteger(outfitId) || outfitId < 1 || outfitId > 2147483647) {
+        return res.status(400).json({ error: "Invalid outfit ID." });
+    }
+
+    try {
+        const { rows } = await pool.query(
+            `
+            UPDATE wardrobe.outfit
+            SET is_favourite = NOT is_favourite
+            WHERE outfit_id = $1 AND user_id = $2
+            RETURNING is_favourite AS "isFavourite"
+            `,
+            [outfitId, userId]
+        );
+
+        if (rows.length === 0) {
+            return res.status(404).json({ error: "Outfit not found." });
+        }
+
+        res.json(rows[0]);
+    } catch (error) {
+        console.error("Could not update favourite:", error);
+        res.status(500).json({ error: "Could not update favourite." });
+    }
+});
 app.listen(3000, "127.0.0.1", () => {
   console.log("Wardrobe API is running at http://127.0.0.1:3000");
 });

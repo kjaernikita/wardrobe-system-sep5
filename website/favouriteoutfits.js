@@ -1,27 +1,33 @@
-const favouriteOutfitGrid = document.querySelector("favourite-outfit-grid");
+const favouriteGrid = document.querySelector("#favourite-outfit-grid");
 
 async function displayFavouriteOutfits() {
-  try {
-    const outfit = await loadOutfits();
+    try {
+        const outfits = await loadOutfits();
+        const favourites = outfits.filter((outfit) => outfit.isFavourite);
 
-    favouriteOutfitGrid.innerHTML = "";
+        favouriteGrid.replaceChildren();
 
-    const favouriteOutfit = loadOutfits.filter((outfit) => {
-      return outfit.isFavourite === true;
-    });
+        if (favourites.length === 0) {
+            favouriteGrid.textContent = "No favourite outfits.";
+            return;
+        }
 
-    if (favouriteOutfit.length === 0) {
-      favouriteOutfitGrid.textContent = "No favourite outfits.";
-      return;
+        favourites.forEach((outfit) => {
+            const card = createOutfitCard(outfit, (updatedOutfit) => {
+                if (!updatedOutfit.isFavourite) {
+                    card.remove();
+
+                    if (favouriteGrid.childElementCount === 0) {
+                        favouriteGrid.textContent = "No favourite outfits.";
+                    }
+                }
+            });
+
+            favouriteGrid.append(card);
+        });
+    } catch (error) {
+        favouriteGrid.textContent = error.message;
     }
-    favouriteOutfit.forEach((outfit) => {
-      const card = createOutfitCard(outfit);
-
-      favouriteOutfitGrid.append(card);
-    });
-  } catch (error) {
-    favouriteOutfitGrid.textContent = error.message;
-  }
 }
 
 displayFavouriteOutfits();

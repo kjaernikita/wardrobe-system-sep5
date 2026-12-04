@@ -29,3 +29,9 @@ new_items AS (
 SELECT w.user_id, w.wardrobe_id, i.clothing_item_name
 FROM new_wardrobe AS w
 JOIN new_items AS i USING (wardrobe_id);
+
+-- Demo outfits for user 1
+INSERT INTO wardrobe.outfit (outfit_name, user_id)
+VALUES
+    ('Everyday Casual', 1),
+    ('Weekend Outfit', 1);

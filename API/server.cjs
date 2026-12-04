@@ -1,10 +1,9 @@
 const express = require("express");
-
 const { Pool } = require("pg");
-const pool = new Pool();
 
+const pool = new Pool();
 const app = express();
-app.use(require("cors")({ origin: "http://127.0.0.1:5500" }));
+
 const apiKey = process.env.GEMINI_API_KEY;
 const userId = process.env.WARDROBE_USER_ID;
 
@@ -13,11 +12,13 @@ if (!apiKey) {
   process.exit(1);
 }
 
+app.use(require("cors")({ origin: "http://127.0.0.1:5500" }));
 app.use(express.json());
-
 app.use(express.static(require("node:path").join(__dirname, "..", "website")));
+
 const offTopicAnswer =
   "I can help you put together outfits using clothes you already own. Try asking how to style your white shirt.";
+
 const styleInstructions = `You are the Style Assistant for Unlock Your Wardrobe.
 
 Set inScope to true when the user's main request is about their existing wardrobe,
@@ -33,14 +34,6 @@ Use only items from wardrobeItems. Always reply in English, even if the user's q
 If the list is empty, explain that the wardrobe has no saved items yet.`;
 
 async function loadWardrobeItems() {
-  app.get("/api/clothing-items", async (req, res) => {
-  try {
-    res.json(await loadWardrobeItems());
-  } catch (error) {
-    console.error("Could not load wardrobe items:", error.message);
-    res.status(500).json({ error: "Could not load wardrobe items." });
-  }
-});
   if (!userId) {
     throw new Error("WARDROBE_USER_ID is missing.");
   }
@@ -62,6 +55,16 @@ async function loadWardrobeItems() {
 
   return rows;
 }
+
+app.get("/api/clothing-items", async (req, res) => {
+  try {
+    res.json(await loadWardrobeItems());
+  } catch (error) {
+    console.error("Could not load wardrobe items:", error.message);
+    res.status(500).json({ error: "Could not load wardrobe items." });
+  }
+});
+
 app.post("/api/outfit", async (req, res) => {
   const question = req.body?.question;
 
@@ -69,7 +72,7 @@ app.post("/api/outfit", async (req, res) => {
     return res.status(400).json({ error: "Please enter a question first." });
   }
 
-    let wardrobeItems;
+  let wardrobeItems;
 
   try {
     wardrobeItems = await loadWardrobeItems();
@@ -123,7 +126,9 @@ app.post("/api/outfit", async (req, res) => {
 
     if (!response.ok) {
       console.error(`Gemini returned HTTP ${response.status}.`);
-      return res.status(502).json({ error: "Gemini could not generate an outfit suggestion." });
+      return res.status(502).json({
+        error: "Gemini could not generate an outfit suggestion.",
+      });
     }
 
     const data = await response.json();
@@ -159,6 +164,7 @@ app.post("/api/outfit", async (req, res) => {
     res.status(502).json({ error: "Could not connect to Gemini." });
   }
 });
+
 app.post("/api/clothing-items", async (req, res) => {
   const name = req.body?.name;
   const category = req.body?.category;
@@ -227,69 +233,67 @@ app.post("/api/clothing-items", async (req, res) => {
 });
 
 app.get("/api/outfits", async (req, res) => {
-    const userId = 1;
+  const userId = 1;
 
-    try {
-        const { rows } = await pool.query(
-            `
-            SELECT
-                o.outfit_id AS id,
-                o.outfit_name AS name,
-                o.is_favourite AS "isFavourite",
-                COALESCE(
-                    json_agg(
-                        json_build_object('name', ci.clothing_item_name)
-                        ORDER BY ci.clothing_item_id
-                    ) FILTER (WHERE ci.clothing_item_id IS NOT NULL),
-                    '[]'::json
-                ) AS "clothingItems"
-            FROM wardrobe.outfit AS o
-            LEFT JOIN wardrobe.outfit_clothing_item AS link
-                ON link.outfit_id = o.outfit_id
-            LEFT JOIN wardrobe.clothing_item AS ci
-                ON ci.clothing_item_id = link.clothing_item_id
-            WHERE o.user_id = $1
-            GROUP BY o.outfit_id, o.outfit_name, o.is_favourite
-            ORDER BY o.outfit_id DESC
-            `,
-            [userId]
-        );
+  try {
+    const { rows } = await pool.query(
+      `SELECT
+           o.outfit_id AS id,
+           o.outfit_name AS name,
+           o.is_favourite AS "isFavourite",
+           COALESCE(
+               json_agg(
+                   json_build_object('name', ci.clothing_item_name)
+                   ORDER BY ci.clothing_item_id
+               ) FILTER (WHERE ci.clothing_item_id IS NOT NULL),
+               '[]'::json
+           ) AS "clothingItems"
+       FROM wardrobe.outfit AS o
+       LEFT JOIN wardrobe.outfit_clothing_item AS link
+         ON link.outfit_id = o.outfit_id
+       LEFT JOIN wardrobe.clothing_item AS ci
+         ON ci.clothing_item_id = link.clothing_item_id
+       WHERE o.user_id = $1
+       GROUP BY o.outfit_id, o.outfit_name, o.is_favourite
+       ORDER BY o.outfit_id DESC`,
+      [userId],
+    );
 
-        res.json(rows);
-    } catch (error) {
-        console.error("Could not load outfits:", error);
-        res.status(500).json({ error: "Could not load outfits." });
-    }
+    res.json(rows);
+  } catch (error) {
+    console.error("Could not load outfits:", error);
+    res.status(500).json({ error: "Could not load outfits." });
+  }
 });
+
 app.post("/api/outfits/:id/favourite", async (req, res) => {
-    const outfitId = Number(req.params.id);
-    const userId = 1;
+  const outfitId = Number(req.params.id);
+  const userId = 1;
 
-    if (!Number.isInteger(outfitId) || outfitId < 1 || outfitId > 2147483647) {
-        return res.status(400).json({ error: "Invalid outfit ID." });
+  if (!Number.isInteger(outfitId) || outfitId < 1 || outfitId > 2147483647) {
+    return res.status(400).json({ error: "Invalid outfit ID." });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `UPDATE wardrobe.outfit
+       SET is_favourite = NOT is_favourite
+       WHERE outfit_id = $1 AND user_id = $2
+       RETURNING is_favourite AS "isFavourite"`,
+      [outfitId, userId],
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "Outfit not found." });
     }
 
-    try {
-        const { rows } = await pool.query(
-            `
-            UPDATE wardrobe.outfit
-            SET is_favourite = NOT is_favourite
-            WHERE outfit_id = $1 AND user_id = $2
-            RETURNING is_favourite AS "isFavourite"
-            `,
-            [outfitId, userId]
-        );
-
-        if (rows.length === 0) {
-            return res.status(404).json({ error: "Outfit not found." });
-        }
-
-        res.json(rows[0]);
-    } catch (error) {
-        console.error("Could not update favourite:", error);
-        res.status(500).json({ error: "Could not update favourite." });
-    }
+    res.json(rows[0]);
+  } catch (error) {
+    console.error("Could not update favourite:", error);
+    res.status(500).json({ error: "Could not update favourite." });
+  }
 });
+
 app.listen(3000, "127.0.0.1", () => {
   console.log("Wardrobe API is running at http://127.0.0.1:3000");
 });

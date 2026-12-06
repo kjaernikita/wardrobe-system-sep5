@@ -9,3 +9,10 @@ ON wardrobe.clothing_item TO wardrobe_api;
 
 GRANT USAGE ON SEQUENCE wardrobe.clothing_item_clothing_item_id_seq
 TO wardrobe_api;
+
+GRANT SELECT ON wardrobe.outfit,
+                wardrobe.outfit_clothing_item
+TO wardrobe_api;
+
+GRANT UPDATE (is_favourite)
+ON wardrobe.outfit TO wardrobe_api;

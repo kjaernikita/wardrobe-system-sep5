@@ -38,6 +38,7 @@ CREATE TABLE wardrobe.clothing_item (
     clothing_item_name VARCHAR(200) NOT NULL,
     wardrobe_id INTEGER NOT NULL,
     clothing_category_id INTEGER,
+    colour TEXT,
     FOREIGN KEY (wardrobe_id) REFERENCES wardrobe.wardrobe(wardrobe_id),
     FOREIGN KEY (clothing_category_id)
         REFERENCES wardrobe.clothing_category(clothing_category_id)

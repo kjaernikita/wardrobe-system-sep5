@@ -1,47 +1,63 @@
 # README: Unlock Your Wardrobe
 
-Unlock Your Wardrobe is a digital wardrobe. You can save clothing items and ask
-the Style Assistant for outfit suggestions based on the clothes you own.
+Unlock Your Wardrobe is a digital wardrobe where you can save clothing items,
+browse outfits, and mark outfits as favourites. The Style Assistant uses
+Google Gemini to suggest outfits based on the clothes in your wardrobe.
 
-The app uses Node.js to run the website and API, PostgreSQL to store clothing
-items, and Google Gemini to generate outfit suggestions.
+Node.js runs the website and API, and PostgreSQL stores the wardrobe data.
 
-## Before you start
+## 0. Prerequisites
 
 You need:
 
-- A running PostgreSQL server and a PostgreSQL username and password.
-- DataGrip to connect to PostgreSQL and run the setup scripts.
-- Node.js with support for `--env-file`, plus npm.
+- A running PostgreSQL server and an account that can create databases and roles.
+- DataGrip (or similar SQL database GUI tool) to connect to PostgreSQL and run the SQL scripts.
+- Node.js with support for `--env-file`, plus npm. 
 - VS Code to open the project and run the API.
 - A Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
 Clone or download the repository from GitHub. In VS Code, choose
-**File → Open Folder…** and select the project folder that contains `API`,
-`database`, and `website`.
+**File → Open Folder…** and select the folder that contains `API`, `database`,
+and `website`.
+
+### 0.1 Node.js installation guide
+
+1. *Download the installer for your operating system from the [Node.js website](https://nodejs.org/en/download).*
+2. *Run the installer and keep the default options. The installer includes npm.*
+3. *Restart VS Code after installation so its terminal can find Node.js.*
 
 ## 1. Set up the database in DataGrip
 
-1. Open DataGrip and connect to your local PostgreSQL server.
-2. If you are setting up the project for the first time, create a database named
-   `wardrobe`. In DataGrip, you can right-click the PostgreSQL data source and
-   select **New → Database**.
-3. Select the `wardrobe` database. Open a query console for that database, or open
-   each SQL file and select the `wardrobe` database as its connection.
-4. Run the scripts below in order. Use the PostgreSQL account that owns the
-   database tables and can create roles, such as your local `postgres` account.
+1. Open DataGrip and connect to your local PostgreSQL server with an account
+   such as `postgres`.
+2. Create an empty database named `wardrobe` if you are setting up the project
+   for the first time.
+3. Open a query console connected to `wardrobe`. Run `SELECT current_database();`
+   and check that the result is `wardrobe`.
+4. Run the scripts from the `database` folder in this order.
 
-| Order | SQL script | When to run it |
+| Order | SQL script | What it does |
 | --- | --- | --- |
-| 1 | `database/create_tables.sql` | Run on a new `wardrobe` database. It creates the schema and tables. |
-| 2 | `database/grant-api-access.sql` | Run if the `wardrobe_api` role does not exist. Before running it, replace the password placeholder in the SQL you execute with a password of your choice. Keep the placeholder in the repository file. |
-| 3 | `database/complete-wardrobe-setup.sql` | Run after the tables and `wardrobe_api` role exist. It adds the `colour` column if needed, adds the categories used by the form, and grants the API role the required permissions. |
-| 4 | `database/demo-data.sql` | Run once to create a demo user, a wardrobe, and some clothes. Save the `user_id` shown in the results. |
+| 1 | `1. create_tables.sql` | Creates the `wardrobe` schema and its tables, including the `colour` and `is_favourite` columns. |
+| 2 | `2. grant-api-access.sql` | Sets up API access and inserts the clothing categories used by the Add to Wardrobe form. |
+| 3 | `3. demo-data.sql` | Adds a demo user, a wardrobe, clothing items, and outfits. Run it once on a fresh setup. |
 
-If you already have the project tables and the `wardrobe_api` role, start at
-step 3. If you already have a demo wardrobe, use its existing `user_id` instead
-of running `demo-data.sql` again. You can find it by running this query in the
-`wardrobe` database:
+**Before running script 2**, check whether the API role already exists.
+
+```sql
+SELECT rolname
+FROM pg_roles
+WHERE rolname = 'wardrobe_api';
+```
+
+- **No rows returned.** Run the `CREATE ROLE` statement with a *password* of your
+  choice, then run the rest of script 2. Keep the password placeholder in the
+  repository file.
+- **`wardrobe_api` is returned.** Skip the `CREATE ROLE` statement and run the
+  rest of script 2. Use the existing role password in `API/.env`. The role
+  belongs to the PostgreSQL server and survives if you recreate the database.
+
+After running script 3, find the `user_id` for the demo wardrobe.
 
 ```sql
 SELECT user_id, wardrobe_name
@@ -49,15 +65,17 @@ FROM wardrobe.wardrobe
 ORDER BY user_id;
 ```
 
-The app uses the demo wardrobe you choose in the next step. There is no sign-in
-step in the website.
+On a fresh setup, the demo wardrobe uses `user_id` `1`. If you already have a
+working wardrobe database, use the query above to find the existing
+`user_id`. The website uses the configured wardrobe without a sign-in step.
 
 ## 2. Install the API dependencies in VS Code
 
-1. In the VS Code **Explorer**, right-click the `API` folder.
-2. Select **Open in Integrated Terminal**. The terminal path should end in `API`,
-   the folder that contains `server.cjs` and `package.json`.
-3. Run this command in the terminal:
+1. In the VS Code **Explorer**, right-click the `API` folder and select
+   **Open in Integrated Terminal**.
+2. Check that the terminal path ends in `API`, the folder that contains
+   `server.cjs` and `package.json`.
+3. Run this command in that terminal.
 
    ```sh
    npm install
@@ -65,68 +83,70 @@ step in the website.
 
    If Windows PowerShell blocks `npm.ps1`, run `npm.cmd install` instead.
 
-## 3. Create the API configuration file
+## 3. Configure the API
 
 In the VS Code **Explorer**, right-click the `API` folder, select **New File**,
-and name it `.env`. It should be next to `server.cjs`.
+and name it `.env`. The file should sit next to `server.cjs`.
 
-Paste this into `API/.env`:
+Add the following to `API/.env`.
 
 ```dotenv
-GEMINI_API_KEY=your_gemini_api_key
+GEMINI_API_KEY=your_gemini_api_key <- change this
 PGHOST=127.0.0.1
 PGPORT=5432
 PGDATABASE=wardrobe
 PGUSER=wardrobe_api
-PGPASSWORD=your_wardrobe_api_password
-WARDROBE_USER_ID=your_demo_user_id
+PGPASSWORD=your_wardrobe_api_password <- change this
+WARDROBE_USER_ID=1
 ```
 
-Replace the three placeholder values:
+- Replace `GEMINI_API_KEY` with your own Gemini API key.
+- Replace `PGPASSWORD` with the password for `wardrobe_api`.
+- Set `WARDROBE_USER_ID` to the `user_id` you found in DataGrip.
+- Update `PGHOST` and `PGPORT` if your PostgreSQL server uses a different host
+  or port.
 
-- `GEMINI_API_KEY` is your Gemini API key.
-- `PGPASSWORD` is the password you set for the PostgreSQL role `wardrobe_api`.
-- `WARDROBE_USER_ID` is the numeric `user_id` from DataGrip, for example `1`.
-
-If your PostgreSQL server uses a different host or port, update `PGHOST` and
-`PGPORT`. Keep `API/.env` out of Git. Each team member creates their own copy
-with their local credentials.
+Each team member creates their own `.env` file. Keep `API/.env` and real
+passwords out of Git.
 
 ## 4. Start the API and open the website
 
-In the same VS Code terminal, with the path ending in `API`, run:
+Run this command in the same VS Code terminal, with the path ending in `API`.
 
 ```sh
 node --env-file=.env server.cjs
 ```
 
-When the terminal shows that the Wardrobe API is running, open
+When the terminal shows that the API is running, open
 [Unlock Your Wardrobe](http://127.0.0.1:3000/) in your browser. Keep the terminal
 open while using the app.
 
-To restart after editing `.env` or `server.cjs`, press **Ctrl+C** in that terminal
-and run the same command again.
+After editing `.env` or `server.cjs`, press **Ctrl+C** in the terminal and run
+the start command again.
 
 ## 5. Test the setup
 
-1. Open [Add to Wardrobe](http://127.0.0.1:3000/add-wardrobe.html).
-2. Add **Purple corduroy shirt**. Select **Top** as the category and **Purple** as
-   the colour.
-3. After saving, check that the shirt appears on the
-   [Wardrobe page](http://127.0.0.1:3000/wardrobe.html). You can also open
-   [the clothing API](http://127.0.0.1:3000/api/clothing-items) to check that the
-   API returns the saved item.
-4. Open [Style Assistant](http://127.0.0.1:3000/styleassistant.html) and ask:
-   **“How can I style my purple corduroy shirt using clothes I already own?”**
-5. Check that the suggestion uses items from your wardrobe.
+1. Open **Wardrobe** and check that the demo clothes are visible.
+2. Open **Add to Wardrobe**. Add **Purple corduroy shirt** with **Top** as its
+   category and **Purple** as its colour. Return to **Wardrobe**, refresh the
+   page, and check that the shirt is still there.
+3. Open **Explore Outfits** and check that **Everyday Casual** and
+   **Weekend Outfit** appear. The demo outfits have names but may contain no
+   clothing items.
+4. Mark **Everyday Casual** as a favourite. Refresh the page and check that it
+   is still marked and appears on the favourites page.
+5. Open **Style Assistant** and ask, “How can I style my purple corduroy shirt
+   using clothes I already own?” Check that the suggestion uses items from
+   your wardrobe.
 
 ## Troubleshooting
 
 | Problem | What to check |
 | --- | --- |
+| Script 2 says `role "wardrobe_api" already exists`. | Skip the `CREATE ROLE` statement and run the rest of script 2 against `wardrobe`. |
 | The browser cannot connect to port `3000`. | Check that `server.cjs` is running in the VS Code terminal. |
-| The server says `GEMINI_API_KEY` is missing. | Check that `API/.env` exists, contains the key, and is loaded by the start command. |
-| PostgreSQL rejects the connection. | Check that PostgreSQL is running and that the host, port, username, and password in `.env` match your setup. |
+| The server says `GEMINI_API_KEY` is missing. | Check that `API/.env` contains the key and that you started the server with `node --env-file=.env server.cjs` from the `API` folder. |
+| PostgreSQL rejects the connection. | Check that PostgreSQL is running and that the host, port, username, and password in `.env` match your local setup. |
 | The API cannot find a wardrobe. | Check that `WARDROBE_USER_ID` matches a `user_id` in `wardrobe.wardrobe`. |
-| Saving an item fails. | Check the terminal for the error. Make sure `complete-wardrobe-setup.sql` ran against the `wardrobe` database. |
-| The terminal shows that Gemini returned HTTP `503`. | Try the same question again later. You can verify saving separately through the Wardrobe page or clothing API. |
+| Saving clothes or loading outfits fails. | Check the API terminal for the error. Make sure all `GRANT` statements in script 2 ran against `wardrobe`. |
+| Gemini returns HTTP `503`. | Try the Style Assistant again later. You can still test whether clothes and favourites are saved by refreshing their pages. |
